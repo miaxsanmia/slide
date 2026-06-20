@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 3 - Inflação de Alimentos</title>
+<style>
+  :root{
+    --azul:#1B2947;
+    --branco:#FFFFFF;
+    --verde:#2EC486;
+    --cinza:#B8C2D0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:#000;
+    overflow:hidden;
+  }
+  .slide{
+    display:none;
+    width:100vw;
+    height:100vh;
+    background:var(--azul);
+    color:var(--branco);
+    padding:6vh 7vw;
+    flex-direction:column;
+    position:relative;
+  }
+  .slide.active{display:flex;}
+  .barra{
+    width:90px;height:9px;background:var(--verde);
+    border-radius:4px;margin-bottom:4vh;
+  }
+  h1{font-size:3.2vw;line-height:1.2;font-weight:800;}
+  h1 .verde{color:var(--verde);}
+  .bullets{margin-top:5vh;list-style:none;}
+  .bullets li{
+    font-size:1.9vw;margin-bottom:3vh;padding-left:1.6vw;
+    position:relative;line-height:1.4;
+  }
+  .bullets li::before{
+    content:"\2022";color:var(--verde);font-weight:800;
+    position:absolute;left:0;
+  }
+  .titulo2{font-size:2.6vw;font-weight:800;}
+  .numero{
+    font-size:11vw;font-weight:900;color:var(--verde);
+    text-align:center;line-height:1;margin:2vh 0;
+  }
+  .legenda{
+    font-size:1.7vw;text-align:center;max-width:80%;
+    margin:0 auto 4vh;line-height:1.4;
+  }
+  .rodape{
+    position:absolute;bottom:4vh;left:7vw;
+    font-size:0.95vw;color:var(--cinza);font-style:italic;
+  }
+  .nav{
+    position:absolute;bottom:3vh;right:3vw;
+    font-size:0.9vw;color:var(--cinza);
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <section class="slide active">
+    <div class="barra"></div>
+    <h1>INFLAÇÃO DE ALIMENTOS:<br><span class="verde">uma exclusão assimétrica</span></h1>
+    <ul class="bullets">
+      <li><strong>Lei de Engel:</strong> menor renda &rarr; maior % do orçamento gasto com comida</li>
+      <li><strong>Demanda inelástica:</strong> não se pode "parar de comer para poupar"</li>
+      <li>O <strong>"imposto inflacionário"</strong> atinge primeiro &mdash; e mais forte &mdash; os pobres</li>
+    </ul>
+    <div class="rodape">Fonte: DIEESE, 2025</div>
+    <div class="nav">Slide 1 / 2 &nbsp;&rarr;</div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="barra"></div>
+    <div class="titulo2">OS DADOS CONFIRMAM</div>
+    <div class="numero">71,9%</div>
+    <div class="legenda">
+      da fome (insegurança alimentar moderada e grave) está nos lares de até
+      <strong>1 salário mínimo per capita</strong> &mdash; que são apenas <strong>41% dos domicílios</strong>
+    </div>
+    <ul class="bullets">
+      <li>Cesta básica subiu em 14 de 17 capitais (fev/2025)</li>
+      <li>1% mais rico ganha 36x mais que os 40% mais pobres</li>
+    </ul>
+    <div class="rodape">Fontes: IBGE / PNAD &ndash; Segurança Alimentar, 2024 &nbsp;&middot;&nbsp; DIEESE, 2025</div>
+    <div class="nav">&larr;&nbsp; Slide 2 / 2</div>
+  </section>
+
+<script>
+  let atual = 0;
+  const slides = document.querySelectorAll('.slide');
+  function mostrar(i){
+    slides.forEach(s => s.classList.remove('active'));
+    atual = (i + slides.length) % slides.length;
+    slides[atual].classList.add('active');
+  }
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight') mostrar(atual + 1);
+    if(e.key === 'ArrowLeft')  mostrar(atual - 1);
+  });
+  document.body.addEventListener('click', () => mostrar(atual + 1));
+</script>
+</body>
+</html>
